@@ -19,6 +19,7 @@ An offline shop-ledger page for a small Karachi shopkeeper, replacing a paper kh
 - R5: A payment cannot be more than the balance.
 - R6: If something is refused, nothing changes and the page shows a clear inline message.
 - R7: The data is still there after refreshing the page.
+- R8: Transaction dates cannot be in the future. Only today's date or an earlier date is allowed.
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -36,6 +37,7 @@ An offline shop-ledger page for a small Karachi shopkeeper, replacing a paper kh
 - Corrupted or invalid saved data -> start empty without crashing (R7).
 - After refresh, customers, entries and balances are unchanged (R7).
 
+
 ## Not included
 (What are we NOT building?)
 - No login / authentication system will be implemented.
@@ -45,3 +47,4 @@ An offline shop-ledger page for a small Karachi shopkeeper, replacing a paper kh
 
 ## Change log
 - Version 1: first version (R1–R7)
+- Version 1.1: R8 added in specs.md

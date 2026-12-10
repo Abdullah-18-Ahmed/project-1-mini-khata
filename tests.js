@@ -28,4 +28,15 @@ test("T8 (R3) Two customers have separate balances", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) A future udhaar date is refused with an inline message", () => {
+  const k = shop(); const pad = (n) => String(n).padStart(2, "0"); const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); const now = new Date(); const today = iso(now); const yesterday = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)); const tomorrow = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+  const future = k.addUdhaar("0300-1", 100, tomorrow); refused(future, "Future udhaar"); equal(future.error, "You cannot select a future date.", "Inline message");
+  refused(k.addUdhaar("0300-1", 100, "not-a-date"), "Invalid udhaar date");
+  accepted(k.addUdhaar("0300-1", 100, today)); accepted(k.addUdhaar("0300-1", 100, yesterday)); equal(k.getBalance("0300-1"), 200, "Balance");
+});
+test("T10 (R8) A future payment date is refused with an inline message", () => {
+  const k = shop(); const pad = (n) => String(n).padStart(2, "0"); const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); const now = new Date(); const today = iso(now); const tomorrow = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)); accepted(k.addUdhaar("0300-1", 100, today));
+  const future = k.addPayment("0300-1", 50, tomorrow); refused(future, "Future payment"); equal(future.error, "You cannot select a future date.", "Inline message");
+  refused(k.addPayment("0300-1", 50, "not-a-date"), "Invalid payment date");
+  accepted(k.addPayment("0300-1", 50, today)); equal(k.getBalance("0300-1"), 50, "Balance");
+});

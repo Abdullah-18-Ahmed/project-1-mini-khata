@@ -88,9 +88,43 @@ function createKhata(savedData) {
       Math.floor(amount) === amount && amount > 0;
   }
 
+  function pad2(number) {
+    return number < 10 ? "0" + number : String(number);
+  }
+
+  function todayString() {
+    const now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+  }
+
+  function isValidDate(date) {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return false;
+    }
+    const parts = date.split("-").map(Number);
+    const parsed = new Date(parts[0], parts[1] - 1, parts[2]);
+    return parsed.getFullYear() === parts[0] &&
+      parsed.getMonth() === parts[1] - 1 &&
+      parsed.getDate() === parts[2];
+  }
+
+  function validateDate(date) {
+    if (!isValidDate(date)) {
+      return "Please enter a valid date (YYYY-MM-DD).";
+    }
+    if (date > todayString()) {
+      return "You cannot select a future date.";
+    }
+    return null;
+  }
+
   function addUdhaar(phone, amount, date) {
     if (!isValidAmount(amount)) {
       return { ok: false, error: "Amount must be a whole number above 0." };
+    }
+    const dateError = validateDate(date);
+    if (dateError !== null) {
+      return { ok: false, error: dateError };
     }
     const customer = findCustomer(phone);
     if (customer === null) {
@@ -107,6 +141,10 @@ function createKhata(savedData) {
   function addPayment(phone, amount, date) {
     if (!isValidAmount(amount)) {
       return { ok: false, error: "Amount must be a whole number above 0." };
+    }
+    const dateError = validateDate(date);
+    if (dateError !== null) {
+      return { ok: false, error: dateError };
     }
     const customer = findCustomer(phone);
     if (customer === null) {

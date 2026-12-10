@@ -2,5 +2,11 @@
 
 Write 5 to 8 tasks. Each one needs its rule numbers and a check.
 
-- [ ] Task 1 (R1): ... Check: ...
-- [ ] Task 2 (R_): ... Check: ...
+- [ ] Task 1 (R7): Build `createKhata(savedData)` and `getData()` that start empty, restore from saved data, and ignore corrupted data. Check: a new khata starts empty; a khatas restored from its own `getData()` has the same data; broken data starts empty without errors.
+- [ ] Task 2 (R1, R6): Build `addCustomer({ name, phone, limit })` with validation and duplicate-normalized-phone refusal. Check: valid customer accepted; empty name/phone, limit <= 0, and duplicate phone refused with a clear error.
+- [ ] Task 3 (R2, R3): Build `getBalance(phone)` and the entry storage it relies on. Check: balance equals udhaar minus payments; each customer is separate.
+- [ ] Task 4 (R2, R4, R6): Build `addUdhaar(phone, amount, date)`. Check: amount 0 or negative refused; amount above limit refused with balance unchanged; exactly-at-limit accepted.
+- [ ] Task 5 (R2, R5, R6): Build `addPayment(phone, amount, date)`. Check: amount 0 or negative refused; payment greater than balance refused with balance unchanged; payment equal to balance accepted.
+- [ ] Task 6 (R6): Wire forms and buttons in `ui.js` to the logic functions and show inline messages for refusals. Check: refusals show a clear inline message and change nothing.
+- [ ] Task 7 (R7): Save with `getData()` to `localStorage` after every accepted change and load on startup. Check: add data, refresh, and confirm it is still there.
+- [ ] Task 8 (R1–R7): Run the given tests T1–T8 and manual checks. Check: all T1–T8 pass; manual checks for duplicate phone, over-limit, overpayment, and refresh behave correctly.

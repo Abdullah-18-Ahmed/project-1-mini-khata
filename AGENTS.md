@@ -24,7 +24,8 @@
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
 ## My rules (add 3 to 5 of your own)
-Write rules about HOW AI should work, not new features.
--
--
--
+-Never change existing tests to make the code pass.
+-Do not add features that are not requested in the client brief.
+-Stop and ask for permission before making changes outside the current task.
+-Follow the requirements in spec.md exactly.
+-Always read and understand the existing code before changing anything

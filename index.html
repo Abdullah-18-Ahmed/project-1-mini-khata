@@ -1,8 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-  <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <header>
+    <h1>Mini Khata</h1>
+    <p>Offline shop ledger: who owes how much.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add customer</h2>
+      <form id="customer-form" novalidate>
+        <label>Name
+          <input id="customer-name" type="text" autocomplete="off">
+        </label>
+        <label>Phone
+          <input id="customer-phone" type="text" autocomplete="off">
+        </label>
+        <label>Udhaar limit (Rs)
+          <input id="customer-limit" type="number" min="1" step="1">
+        </label>
+        <button type="submit">Add customer</button>
+        <p id="customer-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Add udhaar</h2>
+      <form id="udhaar-form" novalidate>
+        <label>Phone
+          <input id="udhaar-phone" type="text" autocomplete="off">
+        </label>
+        <label>Amount (Rs)
+          <input id="udhaar-amount" type="number" min="1" step="1">
+        </label>
+        <label>Date
+          <input id="udhaar-date" type="date">
+        </label>
+        <button type="submit">Add udhaar</button>
+        <p id="udhaar-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Receive payment</h2>
+      <form id="payment-form" novalidate>
+        <label>Phone
+          <input id="payment-phone" type="text" autocomplete="off">
+        </label>
+        <label>Amount (Rs)
+          <input id="payment-amount" type="number" min="1" step="1">
+        </label>
+        <label>Date
+          <input id="payment-date" type="date">
+        </label>
+        <button type="submit">Receive payment</button>
+        <p id="payment-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Customers</h2>
+      <div id="customer-list"></div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

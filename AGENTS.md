@@ -28,4 +28,4 @@
 -Do not add features that are not requested in the client brief.
 -Stop and ask for permission before making changes outside the current task.
 -Follow the requirements in spec.md exactly.
--Always read and understand the existing code before changing anything
+-Always read and understand the existing code before changing anything.
